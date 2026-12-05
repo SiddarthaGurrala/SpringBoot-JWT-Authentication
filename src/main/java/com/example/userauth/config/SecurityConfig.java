@@ -27,13 +27,16 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
 
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers(
-                    "/api/users/signup",
-                    "/api/users/login"
-                ).permitAll()
-
-                .anyRequest().authenticated()
-            )
+    .requestMatchers(
+        "/api/users/signup",
+        "/api/users/login",
+        "/swagger-ui.html",
+        "/swagger-ui/**",
+        "/v3/api-docs/**",
+        "/v3/api-docs.yaml"
+    ).permitAll()
+    .anyRequest().authenticated()
+)
 
             .sessionManagement(session -> session
                 .sessionCreationPolicy(

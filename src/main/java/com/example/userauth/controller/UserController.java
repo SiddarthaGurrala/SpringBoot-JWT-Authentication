@@ -4,7 +4,8 @@ package com.example.userauth.controller;
 import com.example.userauth.dto.SignupRequest;
 import com.example.userauth.dto.LoginRequest;
 import com.example.userauth.service.UserService;
-
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
@@ -12,10 +13,15 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+
 import java.util.Map;
 
 @RestController
 @RequestMapping("/api/users")
+@Tag(name = "User Authentication", description = "Signup, login and user profile APIs")
 public class UserController {
 
     private final UserService userService;
@@ -26,6 +32,10 @@ public class UserController {
     }
 
     // Signup API
+    @Operation(
+            summary = "Register a new user",
+            description = "Creates a new user account using username and password"
+    )
     @PostMapping("/signup")
     public ResponseEntity<?> signup(
             @Valid @RequestBody SignupRequest request) {
@@ -39,6 +49,10 @@ public class UserController {
     }
 
     // Login API
+    @Operation(
+            summary = "Login user",
+            description = "Validates user credentials and returns a JWT authentication token"
+    )
     @PostMapping("/login")
     public ResponseEntity<?> login(
             @Valid @RequestBody LoginRequest request) {
@@ -54,6 +68,11 @@ public class UserController {
     }
 
     // Protected Profile API
+    @Operation(
+            summary = "Get user profile",
+            description = "Returns the profile of the authenticated user",
+            security = @SecurityRequirement(name = "bearerAuth")
+    )
     @GetMapping("/profile")
     public ResponseEntity<?> profile(
             Authentication authentication) {
